@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Laporan Potong</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>13. Laporan Potong</h1>
+      <p class="meta">Mobile-first report app (30 menit / 1 kali)</p>
+
+      <section class="card">
+        <h2>Header</h2>
+        <div class="grid">
+          <label>Team ID <input id="teamId" placeholder="contoh: Team A" /></label>
+          <label>Tanggal kerja <input id="workDate" type="date" /></label>
+          <label>Shift <input id="shift" placeholder="Pagi / Siang / Malam" /></label>
+          <label>Pelapor <input id="pelapor" placeholder="Nama pelapor" /></label>
+        </div>
+        <div class="actions">
+          <button id="openLockBtn" type="button">Open Team</button>
+          <button id="takeoverBtn" class="secondary" type="button">Take Over Team</button>
+          <button id="loadStateBtn" class="secondary" type="button">Reload State</button>
+        </div>
+        <p id="lockInfo" class="info"></p>
+      </section>
+
+      <section class="card">
+        <h2>Petugas + Detail kerja</h2>
+        <div class="grid">
+          <label>Produk <input id="productName" value="PP BAR" /></label>
+          <label>Pembatas pendek (cm) <input id="machineSettingShortCm" value="15" /></label>
+          <label>Pembatas panjang (cm) <input id="machineSettingLongCm" value="24.5" /></label>
+          <label>Petugas setting mesin <input id="machineSetter" value="Rifka" /></label>
+        </div>
+        <label class="checkbox">
+          <input id="tlSettingChecked" type="checkbox" checked />
+          TL kupas sudah cek setting mesin potong
+        </label>
+        <label>Status setting mesin (1 baris: HH:MM status)
+          <textarea id="machineSettingStatus" rows="3">08:00 O</textarea>
+        </label>
+        <label>Status silikon (1 baris: HH:MM status)
+          <textarea id="siliconeStatus" rows="3">08:00 O</textarea>
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Defrost</h2>
+        <label>Defrost entries (1 baris: HH:MM pack)
+          <textarea id="defrostEntries" rows="4">08:00 25
+08:30 38
+09:00 50</textarea>
+        </label>
+        <div class="grid">
+          <label>Total ambil (pack) <input id="totalFrozenTakenPack" type="number" value="113" /></label>
+          <label>Total buang basi (pack) <input id="totalDiscardPack" type="number" value="4" /></label>
+          <label>Total net (pack) <input id="totalNetPack" type="number" value="109" /></label>
+        </div>
+        <label class="checkbox">
+          <input id="pillowReady" type="checkbox" checked />
+          Tempat buang pillow siap
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Status potong + Handover</h2>
+        <label>Status potong (1 baris 1 event)
+          <textarea id="cutEvents" rows="4">08:05 mulai potong batch 1
+08:35 batch 1 sudah potong 55 pack / 0
+09:05 batch 1 sudah potong 55 pack / 0</textarea>
+        </label>
+        <div class="grid">
+          <label>Total hasil potong (pack) <input id="totalCutPack" type="number" value="110" /></label>
+          <label>Tipe mesin <input id="machineType" value="Mesin besar" /></label>
+          <label>Sisa barang (kg) <input id="leftoverKg" type="number" value="0" /></label>
+          <label>Sisa barang (pack) <input id="leftoverPack" type="number" value="0" /></label>
+        </div>
+        <label>Sudah habis
+          <input id="isFinishedNote" placeholder="isi jika ada catatan" />
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Kirim</h2>
+        <div class="actions">
+          <button id="saveDraftBtn" class="secondary" type="button">Save Draft</button>
+          <button id="submitBtn" type="button">Submit Report</button>
+          <button id="retryBtn" class="secondary" type="button">Retry Pending</button>
+        </div>
+        <p id="submitStatus" class="info"></p>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+  </html>
